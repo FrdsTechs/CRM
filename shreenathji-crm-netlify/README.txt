@@ -1,36 +1,26 @@
 SHREENATHJI AIRWAYS CRM
 
-All partners now share one online database, so drag-and-drop deployment (Netlify Drop) no longer works.
-The site must be connected to this GitHub repository.
+The whole CRM is one file: index.html. Double-click it to open it in the browser.
 
-FIRST SETUP (once)
-1. In Netlify open your EXISTING CRM site (keep the same web address, otherwise old data cannot be imported).
-   Link the site to this GitHub repository:
-     Base directory:       shreenathji-crm-netlify
-     Build command:        (leave empty)
-     Publish directory:    shreenathji-crm-netlify/public
-     Functions directory:  shreenathji-crm-netlify/netlify/functions
-2. In the site's Environment variables add:
-     CRM_MASTER_PASSWORD   your own master password, at least 8 characters
-     AVIATIONSTACK_KEY     optional, for live flight lookup (free key from aviationstack.com)
-3. Deploy. Sign in with username "master" and the password from step 2.
+Put it online (Netlify)
+1. Go to https://app.netlify.com/drop and drag this whole folder (or the zip) onto the page.
+2. Netlify gives you a link such as https://random-name.netlify.app - send that to your client.
+3. Optional live flight lookup: create a free key at aviationstack.com, then in Netlify
+   Site settings > Environment variables add AVIATIONSTACK_KEY. Redeploy once.
 
-BRING IN THE OLD DATA (once on every computer that used the old CRM)
-1. On that computer and in the same browser, open the CRM at the same web address as before.
-2. Sign in as master, open Settings, press "Import old data from this browser".
-3. Old bookings get new numbers (SAW-YY-MM-0001). Bill numbers stay the same. If two computers had
-   issued the same bill number, the second one gets a letter at the end and is shown to you.
-4. In Partners set a new password for each partner. The old demo passwords no longer work.
-Import before entering new bookings, so the oldest bookings get the lowest numbers.
-The old data stays in the browser; nothing is deleted from it.
+Demo logins: master / master@123, rutvik / rutvik@123, arpit / arpit@123 (change them in Partners).
 
-GOOD TO KNOW
-- WhatsApp messages are sent by staff: the app prepares the message, you press Send in WhatsApp.
-  A customer whose WhatsApp switch is off gets no messages or reminders.
-- Forgot the master password? Change CRM_MASTER_PASSWORD in Netlify, deploy again and sign in with it.
-- A copy of the database is kept for each of the last 30 days on which it was used
-  (Netlify > Blobs > store "crm" > backup/...).
-- Netlify plans have monthly usage limits. Check the Usage page in Netlify from time to time.
+Where the data is
+- Data is stored in each browser (localStorage). Partners on different computers do not see each
+  other's data, and two computers can create the same booking number.
+- Data belongs to the address where the CRM was opened. To keep your old data, put the new version at
+  the SAME web address as before (or replace the same file on the computer).
+- Clearing the browser data deletes the CRM data.
+- The logins are a simple lock only. Anyone who can use the computer can read the saved data.
 
-FOR DEVELOPERS
-  npm install     npm test     npm run dev   (http://localhost:8899, master / local-test-only)
+Updating from the earlier version
+The first time the new version opens, it updates the saved data by itself: bookings get new numbers
+(SAW-YY-MM-0001), bill numbers stay the same, Combo Plan becomes Service Package. A copy of the data
+as it was before is kept in the same browser under the name sna_crm_v1_before_update.
+
+Internet is needed for the invoice PDF, WhatsApp and live flight lookup. Everything else works without it.
